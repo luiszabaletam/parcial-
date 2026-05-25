@@ -1,0 +1,79 @@
+def analizar_paciente(nombre, fc):
+
+    # TAQUICARDIA
+    consecutivos = 0
+    inicio = 0
+    fin = 0
+    taquicardia = False
+
+    for i in range(len(fc)):
+
+        if fc[i] > 100:
+            consecutivos += 1
+
+            if consecutivos == 1:
+                inicio = i + 1
+
+            if consecutivos > 5:
+                fin = i + 1
+                taquicardia = True
+
+        else:
+            consecutivos = 0
+
+    # FATIGA
+    primeros10 = sum(fc[:10]) / 10
+    ultimos10 = sum(fc[-10:]) / 10
+
+    fatiga = ultimos10 > primeros10 * 1.20
+
+    # RESULTADOS
+    print("\nPaciente:", nombre)
+
+    if taquicardia:
+        print("Taquicardia sostenida")
+        print("Entre los minutos", inicio, "y", fin)
+
+    if fatiga:
+        print("Fatiga por esfuerzo")
+        print("Promedio primeros 10 min:", primeros10)
+        print("Promedio últimos 10 min:", ultimos10)
+
+    if not taquicardia and not fatiga:
+        print("Paciente sin complicaciones cardiacas")
+
+
+# DATOS
+hulk = [100,82,85,80,85,88,84,83,81,83,
+95,108,110,95,112,111,105,90,108,117,
+85,84,83,82,81,80,79,78,77,76,
+75,76,108,110,112,105,108,110,101,102,
+93,94,95,96,97,98,99,100,101,102,
+105,99,100,105,90,91,105,109,99,110]
+
+tony = [80,82,85,80,85,88,84,83,81,80,
+105,88,110,95,92,111,95,110,98,117,
+84,85,93,92,91,80,78,79,87,86,
+86,85,88,90,88,86,85,92,91,90,
+93,94,95,96,97,88,89,90,91,101,
+105,108,90,95,102,111,95,90,88,110]
+
+steve = [85,98,90,95,102,101,105,90,88,110,
+95,88,90,95,92,101,102,110,103,101,
+104,105,93,92,91,80,78,79,87,86,
+86,85,88,90,88,86,85,92,91,90,
+93,94,95,96,97,88,89,90,91,101,
+81,82,83,80,85,90,84,80,81,80]
+
+bruce = [105,108,90,105,112,111,105,90,108,117,
+95,98,90,95,92,111,95,90,88,110,
+85,84,83,82,81,80,79,78,77,76,
+75,76,78,80,82,85,88,90,91,92,
+93,94,95,96,97,98,99,100,101,102,
+75,76,78,80,82,85,88,90,91,92]
+
+# EJECUCIÓN
+analizar_paciente("Hulk Banner", hulk)
+analizar_paciente("Tony Iron", tony)
+analizar_paciente("Steve América", steve)
+analizar_paciente("Bruce Batman", bruce)
